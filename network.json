@@ -1,0 +1,18 @@
+[
+  {
+    "type": 1,
+    "title": "VNC Container",
+    "description": "独自ネットワーク isolated_network 内で動作するVNCコンテナ",
+    "note": "",
+    "categories": ["Custom"],
+    "platform": "linux",
+    "image": "my-vnc-image:latest",
+    "network": "isolated_network",
+    "ports": ["5901:5901"],
+    "restart_policy": "always",
+    "env": [],
+    "labels": {
+      "managed_by": "Portainer"
+    }
+  }
+]
