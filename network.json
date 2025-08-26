@@ -1,18 +1,16 @@
 [
   {
-    "type": 1,
+    "type": "stack",
     "title": "VNC Container",
-    "description": "独自ネットワーク isolated_network 内で動作するVNCコンテナ",
-    "note": "",
-    "categories": ["Custom"],
+    "description": "isolated_network 内で動作する安全な VNC コンテナ",
+    "note": "このコンテナは自動的に isolated_network に接続されます。ユーザーがネットワークを変更することはできません。",
     "platform": "linux",
-    "image": "my-vnc-image:latest",
-    "network": "isolated_network",
-    "ports": ["5901:5901"],
-    "restart_policy": "always",
-    "env": [],
-    "labels": {
-      "managed_by": "Portainer"
-    }
+    "categories": ["remote-access"],
+    "logo": "https://portainer-io-assets.s3.amazonaws.com/logos/vnc.png",
+    "repository": {
+      "url": "https://example.com/repo",
+      "stackfile": "docker-compose.yml"
+    },
+    "compose": "version: '3.8'\n\nservices:\n  vnc:\n    image: my-vnc-image:latest\n    container_name: vnc_container\n    restart: always\n    ports:\n      - \"5901:5901\"   # 必要最小限の公開\n    environment:\n      - VNC_PASSWORD=secret123\n    networks:\n      - isolated_network\n\nnetworks:\n  isolated_network:\n    external: true\n"
   }
 ]
